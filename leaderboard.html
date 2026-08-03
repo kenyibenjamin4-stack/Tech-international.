@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TechCreators PRO | Leaderboard</title>
+
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+background:
+linear-gradient(135deg,#050b18,#0d47a1);
+
+min-height:100vh;
+
+color:white;
+
+}
+
+
+
+header{
+
+background:#081426;
+
+padding:25px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+}
+
+
+.logo{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#ffd700;
+
+}
+
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+margin-left:20px;
+
+}
+
+
+
+
+.hero{
+
+text-align:center;
+
+padding:50px 20px;
+
+}
+
+
+.hero h1{
+
+font-size:45px;
+
+color:#ffd700;
+
+}
+
+
+
+.leaderboard{
+
+width:90%;
+
+max-width:800px;
+
+margin:auto;
+
+}
+
+
+
+.player{
+
+background:white;
+
+color:black;
+
+margin:20px 0;
+
+padding:20px;
+
+border-radius:25px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+animation:show .5s;
+
+}
+
+
+
+@keyframes show{
+
+from{
+
+transform:translateY(30px);
+
+opacity:0;
+
+}
+
+to{
+
+transform:translateY(0);
+
+opacity:1;
+
+}
+
+}
+
+
+
+.rank{
+
+font-size:30px;
+
+font-weight:bold;
+
+color:#0d47a1;
+
+}
+
+
+
+.name{
+
+font-size:22px;
+
+font-weight:bold;
+
+}
+
+
+
+.score{
+
+background:#ffd700;
+
+padding:10px 25px;
+
+border-radius:30px;
+
+font-weight:bold;
+
+}
+
+
+
+.gold{
+
+border:4px solid gold;
+
+}
+
+
+.silver{
+
+border:4px solid silver;
+
+}
+
+
+.bronze{
+
+border:4px solid #cd7f32;
+
+}
+
+
+
+button{
+
+margin-top:30px;
+
+padding:15px 30px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ffd700;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+
+
+footer{
+
+text-align:center;
+
+padding:30px;
+
+margin-top:50px;
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+
+<div class="logo">
+
+🏆 TechCreators PRO
+
+</div>
+
+
+<nav>
+
+<a href="index.html">
+Home
+</a>
+
+
+<a href="contestants.html">
+Contestants
+</a>
+
+
+<a href="techcreator.html">
+Vote
+</a>
+
+
+<a href="winner.html">
+Winner
+</a>
+
+
+</nav>
+
+
+</header>
+
+
+
+
+
+<section class="hero">
+
+
+<h1>
+📊 Live Leaderboard
+</h1>
+
+
+<p>
+Real-time ranking of Technology Creators
+</p>
+
+
+</section>
+
+
+
+
+
+<div class="leaderboard" id="board">
+
+
+</div>
+
+
+
+
+<center>
+
+<button onclick="location.reload()">
+
+🔄 Refresh Rankings
+
+</button>
+
+</center>
+
+
+
+
+<footer>
+
+© 2026 TechCreators Awards PRO
+
+</footer>
+
+
+
+
+
+<script>
+
+
+// Get votes from voting system
+
+let votes = JSON.parse(
+
+localStorage.getItem("votes")
+
+) || {};
+
+
+
+
+// Create ranking array
+
+let ranking=[];
+
+
+
+for(let person in votes){
+
+
+ranking.push({
+
+name:person,
+
+votes:votes[person]
+
+});
+
+
+}
+
+
+
+
+// Sort highest votes first
+
+ranking.sort(function(a,b){
+
+return b.votes-a.votes;
+
+});
+
+
+
+
+
+let board =
+document.getElementById("board");
+
+
+
+
+
+if(ranking.length==0){
+
+
+board.innerHTML=
+
+`
+<div class="player">
+
+<h2>
+No votes yet
+</h2>
+
+</div>
+`;
+
+
+
+}
+
+else{
+
+
+
+ranking.forEach(function(player,index){
+
+
+
+let medal="⭐";
+
+let style="";
+
+
+
+if(index==0){
+
+medal="🥇";
+
+style="gold";
+
+}
+
+else if(index==1){
+
+medal="🥈";
+
+style="silver";
+
+}
+
+else if(index==2){
+
+medal="🥉";
+
+style="bronze";
+
+}
+
+
+
+
+board.innerHTML+=`
+
+
+<div class="player ${style}">
+
+
+<div class="rank">
+
+${medal}
+
+</div>
+
+
+
+<div class="name">
+
+${player.name}
+
+</div>
+
+
+
+<div class="score">
+
+${player.votes} Votes
+
+</div>
+
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+</script>
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+
+<a href="contestants.html">👥 Contestants</a>
+
+<a href="leaderboard.html">📊 Leaderboard</a>
+
+<a href="winner.html">🏆 Winner</a>
+
+<a href="contacts.html">📞 Contact</a>
+
+</nav>
+
+</body>
+
+</html>

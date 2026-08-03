@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>TechCreators Awards PRO | Winner</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+
+<a href="contestants.html">👥 Contestants</a>
+
+<a href="leaderboard.html">📊 Leaderboard</a>
+
+<a href="winner.html">🏆 Winner</a>
+
+<a href="contacts.html">📞 Contact</a>
+
+</nav>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#050b18,
+#0d47a1
+);
+
+color:white;
+
+min-height:100vh;
+
+padding:40px;
+
+}
+
+
+
+.title{
+
+text-align:center;
+
+font-size:40px;
+
+color:#ffd700;
+
+margin-bottom:40px;
+
+}
+
+
+
+
+.winner-card{
+
+max-width:450px;
+
+margin:auto;
+
+background:rgba(255,255,255,.1);
+
+padding:35px;
+
+border-radius:30px;
+
+text-align:center;
+
+backdrop-filter:blur(15px);
+
+}
+
+
+
+.winner-card img{
+
+width:200px;
+
+height:200px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:5px solid #ffd700;
+
+}
+
+
+
+.winner-name{
+
+font-size:35px;
+
+color:#ffd700;
+
+margin:20px;
+
+}
+
+
+
+.score{
+
+background:#ffd700;
+
+color:black;
+
+padding:15px;
+
+border-radius:30px;
+
+font-weight:bold;
+
+}
+
+
+
+
+.leaderboard{
+
+margin-top:50px;
+
+}
+
+
+
+.player{
+
+background:white;
+
+color:#111;
+
+padding:20px;
+
+margin:15px;
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:space-between;
+
+font-weight:bold;
+
+}
+
+
+
+.gold{
+
+background:#ffd700;
+
+}
+
+
+
+.silver{
+
+background:#c0c0c0;
+
+}
+
+
+
+.bronze{
+
+background:#cd7f32;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<h1 class="title">
+
+🏆 TechCreators Awards Winner
+
+</h1>
+
+
+
+
+<div class="winner-card">
+
+
+<img id="winnerImage"
+src="images/contestant1.jpg">
+
+
+<h2 class="winner-name"
+id="winnerName">
+
+Loading...
+
+</h2>
+
+
+<div class="score">
+
+Votes:
+<span id="winnerVotes">
+0
+</span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="leaderboard"
+id="leaderboard">
+
+
+<h1>
+
+📊 Live Leaderboard
+
+</h1>
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let votes =
+JSON.parse(localStorage.getItem("votes"))
+|| {};
+
+
+
+let contestants=[
+
+{
+name:"Contestant 1",
+image:"images/contestant1.jpg"
+},
+
+{
+name:"Contestant 2",
+image:"images/contestant2.jpg"
+},
+
+{
+name:"Contestant 3",
+image:"images/contestant3.jpg"
+},
+
+{
+name:"Contestant 4",
+image:"images/contestant4.jpg"
+},
+
+{
+name:"Contestant 5",
+image:"images/contestant5.jpg"
+},
+
+{
+name:"Contestant 6",
+image:"images/contestant6.jpg"
+},
+
+{
+name:"Contestant 7",
+image:"images/contestant7.jpg"
+},
+
+{
+name:"Contestant 8",
+image:"images/contestant8.jpg"
+},
+
+{
+name:"Contestant 9",
+image:"images/contestant9.jpg"
+}
+
+];
+
+
+
+
+
+let ranking=[];
+
+
+
+contestants.forEach(c=>{
+
+
+ranking.push({
+
+name:c.name,
+
+votes:votes[c.name] || 0,
+
+image:c.image
+
+
+});
+
+
+});
+
+
+
+
+
+ranking.sort(
+(a,b)=>b.votes-a.votes
+);
+
+
+
+
+
+// WINNER
+
+
+let winner=ranking[0];
+
+
+document.getElementById("winnerName").innerHTML=
+winner.name;
+
+
+document.getElementById("winnerVotes").innerHTML=
+winner.votes;
+
+
+document.getElementById("winnerImage").src=
+winner.image;
+
+
+
+
+
+
+
+// SHOW TOP 9
+
+
+let board=
+document.getElementById("leaderboard");
+
+
+
+ranking.forEach((p,index)=>{
+
+
+let medal="";
+
+
+if(index==0)
+medal="🥇";
+
+else if(index==1)
+medal="🥈";
+
+else if(index==2)
+medal="🥉";
+
+
+
+board.innerHTML += `
+
+
+<div class="player">
+
+<span>
+
+${medal}
+${p.name}
+
+</span>
+
+
+<span>
+
+${p.votes} Votes
+
+</span>
+
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+
+
+
+</script>
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+
+<a href="contestants.html">👥 Contestants</a>
+
+<a href="leaderboard.html">📊 Leaderboard</a>
+
+<a href="winner.html">🏆 Winner</a>
+
+<a href="contacts.html">📞 Contact</a>
+
+</nav>
+</body>
+
+</html>

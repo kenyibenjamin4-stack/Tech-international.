@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TechCreators Awards PRO</title>
+
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+
+body{
+
+background:#050b18;
+color:white;
+
+}
+
+
+/* HEADER */
+
+header{
+
+background:#081426;
+padding:20px 8%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+position:sticky;
+top:0;
+
+}
+
+
+.logo{
+
+font-size:28px;
+font-weight:700;
+color:#ffd700;
+
+}
+
+
+nav a{
+
+color:white;
+text-decoration:none;
+margin-left:20px;
+
+}
+
+
+
+/* HERO */
+
+
+.hero{
+
+padding:70px 20px;
+text-align:center;
+
+background:
+linear-gradient(
+135deg,
+#0d47a1,
+#050b18
+);
+
+}
+
+
+.hero h1{
+
+font-size:45px;
+color:#ffd700;
+
+}
+
+
+.hero p{
+
+font-size:18px;
+
+}
+
+
+
+.status{
+
+margin-top:20px;
+
+font-size:22px;
+
+color:#00ff99;
+
+}
+
+
+
+
+
+/* CONTESTANTS */
+
+
+.cards{
+
+padding:40px 8%;
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+}
+
+
+
+.card{
+
+background:
+rgba(255,255,255,.08);
+
+border-radius:25px;
+
+overflow:hidden;
+
+text-align:center;
+
+padding-bottom:25px;
+
+box-shadow:
+0 15px 40px black;
+
+transition:.4s;
+
+}
+
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+
+.card img{
+
+width:100%;
+
+height:280px;
+
+object-fit:cover;
+
+}
+
+
+
+.info{
+
+padding:20px;
+
+}
+
+
+
+.info h2{
+
+color:#ffd700;
+
+}
+
+
+
+.category{
+
+color:#00d4ff;
+
+font-weight:bold;
+
+}
+
+
+
+.votes{
+
+background:#0d47a1;
+
+padding:12px;
+
+margin:15px;
+
+border-radius:30px;
+
+}
+
+
+
+button{
+
+padding:14px 25px;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+
+
+.vote{
+
+background:#ffd700;
+
+}
+
+
+.vote:hover{
+
+background:#00d4ff;
+
+color:white;
+
+}
+
+
+
+
+/* WINNER */
+
+#winner{
+
+padding:40px;
+
+text-align:center;
+
+}
+
+
+
+#winner h1{
+
+color:#ffd700;
+
+font-size:40px;
+
+}
+
+
+
+footer{
+
+background:#020611;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+
+<div class="logo">
+
+🏆 TechCreators PRO
+
+</div>
+
+
+<nav>
+
+<a href="#contestants">
+Contestants
+</a>
+
+
+<a href="#winner">
+Winner
+</a>
+
+
+</nav>
+
+
+</header>
+
+
+
+
+
+<section class="hero">
+
+
+<h1>
+Technology Creators Awards 2026
+</h1>
+
+
+<p>
+Vote for the innovators building the future.
+</p>
+
+
+<div class="status" id="status">
+
+🟢 Voting Open
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section class="cards" id="contestants">
+
+
+</section>
+
+
+
+
+
+<section id="winner">
+
+<button onclick="showLeaderboard()">
+
+📊 View Leaderboard
+
+</button>
+
+<button onclick="openAdmin()">
+
+👨‍💼 Admin Panel
+
+</button>
+
+<h1>
+🏆 Winner
+</h1>
+
+
+<h2 id="winnerName">
+
+Waiting for votes...
+
+</h2>
+
+
+<p id="winnerVotes">
+
+0 Votes
+
+</p>
+
+
+</section>
+
+
+
+
+<footer>
+
+© 2026 TechCreators Awards PRO
+
+<!-- ADMIN AREA -->
+
+<section id="adminPanel" style="display:none;padding:40px;">
+
+
+<h1 style="color:#ffd700;text-align:center;">
+👨‍💼 Admin Dashboard
+</h1>
+
+
+<div style="background:white;color:black;padding:25px;border-radius:20px;margin:20px auto;max-width:500px;">
+
+
+<input id="adminPassword"
+placeholder="Admin Password"
+style="width:100%;padding:15px;margin:10px;">
+
+
+<button onclick="adminLogin()">
+
+🔐 Login
+
+</button>
+
+
+
+</div>
+
+
+
+<div id="adminTools" style="display:none;">
+
+
+
+<h2>
+Add Contestant
+</h2>
+
+
+<input id="newName"
+placeholder="Contestant Name"
+style="padding:15px;width:100%;margin:10px;">
+
+
+
+<input id="newCategory"
+placeholder="Technology Category"
+style="padding:15px;width:100%;margin:10px;">
+
+
+
+<button onclick="addContestant()">
+
+➕ Add Contestant
+
+</button>
+
+
+
+<br><br>
+
+
+<button onclick="endVoting()">
+
+⛔ End Voting
+
+</button>
+
+
+<button onclick="resetVotes()">
+
+🔄 Reset Votes
+
+</button>
+
+
+
+</div>
+
+
+</section>
+</footer>
+
+
+<script>
+
+
+let contestants=[
+
+
+
+{
+name:"Terry Benjamin",
+category:"💻 Software Developer",
+image:"uu.jpeg",
+bio:"Technology creator"
+},
+
+
+{
+name:"Mwesigye Elisa",
+category:"🤖 AI Developer",
+image:"eee.jpeg",
+bio:"Technology creator"
+},
+
+
+{
+name:"Nafuna Teddy Peace",
+category:"🌐 Web Developer",
+image:"ii.jpeg",
+bio:"Web technology creator"
+},
+
+
+{
+name:"Asiimwe Pricila",
+category:"📱 App Developer",
+image:"yy.jpeg",
+bio:"Mobile application creator"
+},
+
+
+{
+name:"Odeke Suzan",
+category:"🛡 Cyber Security",
+image:"ss.jpeg",
+bio:"Security expert"
+},
+
+
+{
+name:"Nakakawa Precious",
+category:"🎨 UI Designer",
+image:"pp.jpeg",
+bio:"Creative designer"
+},
+
+
+{
+name:"Mutumba Imran",
+category:"🚀 Startup Founder",
+image:"tt.jpeg",
+bio:"Innovation leader"
+},
+
+
+{
+name:"Namwanjje Emilly",
+category:"🎥 Tech Creator",
+image:"mmm.jpeg",
+bio:"Digital creator"
+},
+
+
+{
+name:"Nagawa Jaz",
+category:"🌍 Digital Innovator",
+image:"jj.jpeg",
+bio:"Future technology builder"
+}
+
+
+];
+
+
+
+let votes =
+JSON.parse(localStorage.getItem("votes"))
+|| {};
+
+
+
+let box=document.getElementById("contestants");
+
+
+
+function loadContestants(){
+
+
+box.innerHTML="";
+
+
+contestants.forEach(function(c){
+
+
+if(!votes[c.name]){
+
+votes[c.name]=0;
+
+}
+
+
+
+box.innerHTML+=`
+
+<div class="card">
+
+
+<img src="${c.image}">
+
+
+<div class="info">
+
+
+<h2>${c.name}</h2>
+
+
+<p class="category">
+
+${c.category}
+
+</p>
+
+
+<p>${c.bio}</p>
+
+
+
+<div class="votes">
+
+⭐ Votes:
+${votes[c.name]}
+
+</div>
+
+
+
+<button class="vote"
+onclick="vote('${c.name}')">
+
+❤️ Vote Now
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+`;
+
+});
+
+
+updateWinner();
+
+
+}
+
+
+
+function vote(name){
+
+
+let closed =
+localStorage.getItem("votingClosed");
+
+
+if(closed){
+
+alert("⛔ Voting is closed");
+
+return;
+
+}
+
+
+votes[name]++;
+
+
+localStorage.setItem(
+"votes",
+JSON.stringify(votes)
+);
+
+
+localStorage.setItem(
+"voterChoice",
+name
+);
+
+
+loadContestants();
+
+
+}
+
+
+
+loadContestants();
+
+// ===============================
+// PART 2 - WINNER SYSTEM + LEADERBOARD
+// ===============================
+
+
+
+function updateWinner(){
+
+
+let winner="";
+
+let highest=0;
+
+
+
+for(let person in votes){
+
+
+if(votes[person] > highest){
+
+
+highest=votes[person];
+
+winner=person;
+
+
+}
+
+}
+
+
+
+if(winner==""){
+
+
+document.getElementById("winnerName").innerHTML=
+"No votes yet";
+
+
+document.getElementById("winnerVotes").innerHTML=
+"0 Votes";
+
+
+}
+
+else{
+
+
+document.getElementById("winnerName").innerHTML=
+"🏆 "+winner;
+
+
+document.getElementById("winnerVotes").innerHTML=
+highest+" Votes";
+
+
+}
+
+
+
+}
+
+
+
+
+
+// SHOW LIVE LEADERBOARD
+
+
+function showLeaderboard(){
+
+
+let ranking=[];
+
+
+
+for(let person in votes){
+
+
+ranking.push({
+
+name:person,
+
+score:votes[person]
+
+});
+
+
+}
+
+
+
+
+ranking.sort(function(a,b){
+
+return b.score-a.score;
+
+});
+
+
+
+
+let text="📊 LIVE LEADERBOARD\n\n";
+
+
+
+ranking.forEach(function(player,index){
+
+
+let medal="";
+
+
+if(index==0){
+
+medal="🥇";
+
+}
+
+else if(index==1){
+
+medal="🥈";
+
+}
+
+else if(index==2){
+
+medal="🥉";
+
+}
+
+else{
+
+medal="⭐";
+
+}
+
+
+
+text+=
+medal+" "+
+player.name+
+" - "+
+player.score+
+" Votes\n";
+
+
+
+});
+
+
+
+alert(text);
+
+
+
+}
+
+
+
+
+
+// CHECK VOTING STATUS
+
+
+function checkVoting(){
+
+
+let closed =
+localStorage.getItem("votingClosed");
+
+
+
+if(closed){
+
+
+document.getElementById("status").innerHTML=
+"🔴 Voting Closed";
+
+
+document.getElementById("status").style.color=
+"red";
+
+
+}
+
+
+
+else{
+
+
+document.getElementById("status").innerHTML=
+"🟢 Voting Open";
+
+
+}
+
+
+
+}
+
+
+
+checkVoting();
+
+// ===============================
+// PART 3 - ADMIN SYSTEM
+// ===============================
+
+
+function openAdmin(){
+
+
+document.getElementById("adminPanel").style.display="block";
+
+
+window.scrollTo(
+0,
+document.body.scrollHeight
+);
+
+
+}
+
+
+
+
+
+function adminLogin(){
+
+
+let pass =
+document.getElementById("adminPassword").value;
+
+
+
+if(pass=="Admin123"){
+
+
+document.getElementById("adminTools").style.display="block";
+
+
+alert("✅ Admin Logged In");
+
+
+}
+
+else{
+
+
+alert("❌ Wrong Password");
+
+
+}
+
+
+}
+
+
+
+
+
+function addContestant(){
+
+
+
+let name =
+document.getElementById("newName").value;
+
+
+let category =
+document.getElementById("newCategory").value;
+
+
+
+if(!name){
+
+
+alert("Enter contestant name");
+
+return;
+
+}
+
+
+
+
+contestants.push({
+
+
+name:name,
+
+
+category:category,
+
+
+image:"https://via.placeholder.com/400",
+
+
+bio:"New Technology Creator"
+
+
+});
+
+
+
+localStorage.setItem(
+
+"contestants",
+
+JSON.stringify(contestants)
+
+);
+
+
+
+alert(
+"✅ Contestant Added"
+);
+
+
+
+loadContestants();
+
+
+}
+
+
+
+
+
+function endVoting(){
+
+
+let answer =
+confirm(
+"Close voting permanently?"
+);
+
+
+
+if(answer){
+
+
+localStorage.setItem(
+
+"votingClosed",
+
+"true"
+
+);
+
+
+
+checkVoting();
+
+
+alert(
+"⛔ Voting Closed"
+);
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+function resetVotes(){
+
+
+
+let answer =
+confirm(
+"Delete all votes?"
+);
+
+
+
+if(answer){
+
+
+localStorage.removeItem(
+"votes"
+);
+
+
+
+location.reload();
+
+
+}
+
+
+
+}
+</script>
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+
+<a href="contestants.html">👥 Contestants</a>
+
+<a href="leaderboard.html">📊 Leaderboard</a>
+
+<a href="winner.html">🏆 Winner</a>
+
+<a href="contacts.html">📞 Contact</a>
+
+</nav>
+</body>
+
+</html>
